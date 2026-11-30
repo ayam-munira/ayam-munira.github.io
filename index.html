@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أيام منيرة</title>
+<meta name="description" content="أيام منيرة — أدعية وأذكار ومسبحة، صدقة جارية بنية أن يبقى الأثر والأجر.">
+<meta name="theme-color" content="#FFFDE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1714" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="أيام منيرة">
+<meta property="og:description" content="أدعية وأذكار ومسبحة — لا تنسونها من دعواتكم 🤍">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <a href="#home" class="brand" aria-label="أيام منيرة — الرئيسية">
+    <svg class="palm palm--sm" aria-hidden="true"><use href="#palm"/></svg>
+    <span>أيـــام مُنيـرة</span>
+  </a>
+  <nav class="topnav" aria-label="القائمة الرئيسية">
+    <a href="#home">الرئيسية</a>
+    <a href="#feel">كيف تحس؟</a>
+    <a href="#duas">الأدعية</a>
+    <a href="#deceased">للمتوفى</a>
+    <a href="#quran">من القرآن</a>
+    <a href="#azkar">الأذكار</a>
+    <a href="#tasbeeh">المسبحة</a>
+    <a href="#favs">المفضلة</a>
+    <a href="#about">عن أيام منيرة</a>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" id="fontBtn" aria-label="تكبير الخط" title="تكبير الخط">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18l3-7 3 7M16.9 16h4.2"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- الرئيسية -->
+  <section id="v-home" class="view" data-view="home">
+    <div class="hero">
+      <svg class="palm palm--hero" aria-hidden="true"><use href="#palm"/></svg>
+      <h1 class="hero-title">أيـــام مُنيـرة</h1>
+      <p class="hero-sub">هنا يُنشر كل ما هو جميل، بنية أن يبقى الأثر والأجر.<br>لا تنسونها من دعواتكم 🤍</p>
+      <p class="hijri" id="hijri"></p>
+    </div>
+
+    <article class="card card--feature" aria-labelledby="todayLabel">
+      <p class="eyebrow" id="todayLabel">دعاء اليوم</p>
+      <p class="dua-text" id="todayText"></p>
+      <div class="card-actions" id="todayActions"></div>
+    </article>
+
+    <div class="home-grid">
+      <a href="#feel" class="tile"><span class="tile-title">كيف تحس الحين؟</span><span class="tile-sub">دعاء يناسب قلبك</span></a>
+      <button class="tile" id="randomBtn" type="button"><span class="tile-title">دعاء عشوائي</span><span class="tile-sub">اضغط ويطلع لك دعاء</span></button>
+      <a href="#tasbeeh" class="tile"><span class="tile-title">المسبحة</span><span class="tile-sub">سبّح وكن من الذاكرين</span></a>
+      <a href="#azkar" class="tile"><span class="tile-title">الأذكار</span><span class="tile-sub">الصباح والمساء وبعد الصلاة</span></a>
+    </div>
+
+    <article class="card" id="randomCard" hidden aria-live="polite">
+      <p class="eyebrow">دعاء لك</p>
+      <p class="dua-text" id="randomText"></p>
+      <div class="card-actions" id="randomActions"></div>
+    </article>
+  </section>
+
+  <!-- كيف تحس -->
+  <section id="v-feel" class="view" data-view="feel" hidden>
+    <h2 class="view-title">كيف تحس الحين؟</h2>
+    <p class="view-sub">اختر شعورك، ويطلع لك دعاء يواسيك</p>
+    <div class="feel-grid" id="feelGrid" role="list"></div>
+    <article class="card card--feel" id="feelCard" hidden aria-live="polite">
+      <p class="eyebrow" id="feelLabel"></p>
+      <p class="dua-text" id="feelText"></p>
+      <p class="source" id="feelSource"></p>
+      <div class="card-actions" id="feelActions"></div>
+      <button class="btn btn--ghost" id="feelNext" type="button">دعاء آخر</button>
+    </article>
+  </section>
+
+  <!-- الأدعية -->
+  <section id="v-duas" class="view" data-view="duas" hidden>
+    <h2 class="view-title">أدعية أيام منيرة</h2>
+    <div class="search">
+      <label for="q" class="sr-only">ابحث في الأدعية</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="q" type="search" placeholder="ابحث بأي كلمة…" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="تصنيفات"></div>
+    <div class="cards" id="duaList"></div>
+    <p class="empty" id="duaEmpty" hidden>ما لقينا دعاء بهذي الكلمة.</p>
+  </section>
+
+  <!-- للمتوفى -->
+  <section id="v-deceased" class="view" data-view="deceased" hidden>
+    <h2 class="view-title">أدعية للمتوفى</h2>
+    <p class="view-sub">من القرآن والسنة الصحيحة، مع المصدر</p>
+    <div class="cards" id="deceasedList"></div>
+  </section>
+
+  <!-- القرآن -->
+  <section id="v-quran" class="view" data-view="quran" hidden>
+    <h2 class="view-title">أدعية من القرآن</h2>
+    <div class="cards" id="quranList"></div>
+  </section>
+
+  <!-- الأذكار -->
+  <section id="v-azkar" class="view" data-view="azkar" hidden>
+    <h2 class="view-title">الأذكار</h2>
+    <div class="segmented" id="azkarTabs" role="tablist" aria-label="نوع الأذكار"></div>
+    <p class="view-sub">اضغط على البطاقة لعدّ التكرار</p>
+    <div class="cards" id="azkarList"></div>
+    <button class="btn btn--ghost" id="azkarReset" type="button">إعادة العدّ</button>
+  </section>
+
+  <!-- المسبحة -->
+  <section id="v-tasbeeh" class="view" data-view="tasbeeh" hidden>
+    <h2 class="view-title">المسبحة</h2>
+    <label for="dhikr" class="sr-only">الذكر</label>
+    <select id="dhikr" class="select"></select>
+    <button class="bead" id="bead" type="button" aria-describedby="beadHint">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" class="ring-bg"/>
+        <circle cx="60" cy="60" r="54" class="ring-fg" id="ringFg"/>
+      </svg>
+      <span class="bead-count" id="count" aria-live="polite">٠</span>
+      <span class="bead-word" id="beadWord"></span>
+    </button>
+    <p class="view-sub" id="beadHint">اضغط في أي مكان على الدائرة</p>
+    <div class="segmented" id="goals" role="radiogroup" aria-label="الهدف"></div>
+    <div class="stats">
+      <span>المجموع اليوم: <b id="todayTotal">٠</b></span>
+      <span>كل الأيام: <b id="allTotal">٠</b></span>
+    </div>
+    <button class="btn btn--ghost" id="resetCount" type="button">تصفير العداد</button>
+  </section>
+
+  <!-- المفضلة -->
+  <section id="v-favs" class="view" data-view="favs" hidden>
+    <h2 class="view-title">المفضلة</h2>
+    <div class="cards" id="favList"></div>
+    <p class="empty" id="favEmpty">ما حفظت شي للحين. اضغط على القلب في أي دعاء ويظهر هنا.</p>
+  </section>
+
+  <!-- عن -->
+  <section id="v-about" class="view" data-view="about" hidden>
+    <div class="hero hero--small">
+      <svg class="palm palm--hero" aria-hidden="true"><use href="#palm"/></svg>
+      <h2 class="hero-title">عن أيام منيرة</h2>
+    </div>
+    <article class="card prose">
+      <p>«أيام منيرة» مساحة يُنشر فيها كل ما هو جميل، بنية أن يبقى الأثر والأجر.</p>
+      <p>كل دعاء تقرؤه هنا، وكل تسبيحة، وكل مشاركة… نرجو أن تكون نورًا ورحمة.</p>
+      <p>لا تنسونها من دعواتكم 🤍</p>
+      <a class="btn" id="igLink" target="_blank" rel="noopener">تابعونا على انستغرام</a>
+      <button class="btn btn--ghost" id="installBtn" type="button" hidden>ثبّت الموقع على جوالك</button>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="palm palm--sm" aria-hidden="true"><use href="#palm"/></svg>
+  <span>أيام منيرة — صدقة جارية</span>
+</footer>
+
+<!-- القائمة السفلية للجوال -->
+<nav class="bottomnav" aria-label="القائمة السفلية">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></a>
+  <a href="#feel" data-nav="feel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>شعورك</span></a>
+  <a href="#duas" data-nav="duas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>الأدعية</span></a>
+  <a href="#tasbeeh" data-nav="tasbeeh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="4.5" r="1.6"/></svg><span>المسبحة</span></a>
+  <button type="button" id="moreBtn" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>المزيد</span></button>
+</nav>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="المزيد" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <a href="#azkar">الأذكار</a>
+  <a href="#deceased">أدعية للمتوفى</a>
+  <a href="#quran">أدعية من القرآن</a>
+  <a href="#favs">المفضلة</a>
+  <a href="#about">عن أيام منيرة</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- شعار النخلة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="palm" viewBox="0 0 100 130">
+    <g fill="currentColor">
+      <g class="rays">
+        <rect x="49" y="4" width="2" height="14" rx="1"/>
+        <rect x="49" y="4" width="2" height="12" rx="1" transform="rotate(-18 50 36)"/>
+        <rect x="49" y="4" width="2" height="12" rx="1" transform="rotate(18 50 36)"/>
+        <rect x="49" y="6" width="2" height="10" rx="1" transform="rotate(-36 50 36)"/>
+        <rect x="49" y="6" width="2" height="10" rx="1" transform="rotate(36 50 36)"/>
+        <rect x="49" y="9" width="2" height="8" rx="1" transform="rotate(-54 50 36)"/>
+        <rect x="49" y="9" width="2" height="8" rx="1" transform="rotate(54 50 36)"/>
+        <rect x="49" y="12" width="2" height="6" rx="1" transform="rotate(-72 50 36)"/>
+        <rect x="49" y="12" width="2" height="6" rx="1" transform="rotate(72 50 36)"/>
+      </g>
+      <path d="M32 36a18 18 0 0 1 36 0z" opacity=".9"/>
+      <g class="fronds">
+        <path d="M50 40C40 30 24 30 12 40c12-4 26-3 38 2z"/>
+        <path d="M50 40C60 30 76 30 88 40c-12-4-26-3-38 2z"/>
+        <path d="M50 41C38 38 22 46 14 60c10-9 24-14 36-17z"/>
+        <path d="M50 41C62 38 78 46 86 60c-10-9-24-14-36-17z"/>
+        <path d="M50 42C42 44 32 56 30 70c6-12 12-20 20-26z"/>
+        <path d="M50 42C58 44 68 56 70 70c-6-12-12-20-20-26z"/>
+      </g>
+      <path d="M47.5 42h5c.8 28 2.2 56 4 84h-13c1.8-28 3.2-56 4-84z"/>
+    </g>
+  </symbol>
+</svg>
+
+<script src="duas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

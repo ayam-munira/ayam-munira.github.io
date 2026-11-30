@@ -1,0 +1,15 @@
+{
+  "name": "أيام منيرة",
+  "short_name": "أيام منيرة",
+  "description": "أدعية وأذكار ومسبحة — صدقة جارية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDE8",
+  "theme_color": "#E4C1C3",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

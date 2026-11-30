@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#FFFDE0"/>
+  <g transform="translate(131 96) scale(2.5)" fill="#C9979A">
+    <g>
+      <rect x="49" y="4" width="2" height="14" rx="1"/>
+      <rect x="49" y="4" width="2" height="12" rx="1" transform="rotate(-18 50 36)"/>
+      <rect x="49" y="4" width="2" height="12" rx="1" transform="rotate(18 50 36)"/>
+      <rect x="49" y="6" width="2" height="10" rx="1" transform="rotate(-36 50 36)"/>
+      <rect x="49" y="6" width="2" height="10" rx="1" transform="rotate(36 50 36)"/>
+      <rect x="49" y="9" width="2" height="8" rx="1" transform="rotate(-54 50 36)"/>
+      <rect x="49" y="9" width="2" height="8" rx="1" transform="rotate(54 50 36)"/>
+      <rect x="49" y="12" width="2" height="6" rx="1" transform="rotate(-72 50 36)"/>
+      <rect x="49" y="12" width="2" height="6" rx="1" transform="rotate(72 50 36)"/>
+    </g>
+    <path d="M32 36a18 18 0 0 1 36 0z" opacity=".9"/>
+    <path d="M50 40C40 30 24 30 12 40c12-4 26-3 38 2z"/>
+    <path d="M50 40C60 30 76 30 88 40c-12-4-26-3-38 2z"/>
+    <path d="M50 41C38 38 22 46 14 60c10-9 24-14 36-17z"/>
+    <path d="M50 41C62 38 78 46 86 60c-10-9-24-14-36-17z"/>
+    <path d="M50 42C42 44 32 56 30 70c6-12 12-20 20-26z"/>
+    <path d="M50 42C58 44 68 56 70 70c-6-12-12-20-20-26z"/>
+    <path d="M47.5 42h5c.8 28 2.2 56 4 84h-13c1.8-28 3.2-56 4-84z"/>
+  </g>
+</svg>
