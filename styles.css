@@ -153,6 +153,13 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 32px;outline:none}
 
 .prose p{margin:0 0 10px}
 .prose .btn{margin-inline-end:8px}
+.ig{display:inline-grid;place-items:center;width:56px;height:56px;margin-top:8px;border-radius:18px;
+  background:var(--pink);color:var(--ink);transition:transform .15s,background .2s}
+.ig:hover{background:var(--rose);color:var(--bg)}
+.ig:active{transform:scale(.94)}
+.ig svg{width:28px;height:28px}
+.ig--sm{width:44px;height:44px;margin:0 6px 0 0;border-radius:14px}
+.ig--sm svg{width:22px;height:22px}
 
 /* القائمة السفلية */
 .bottomnav{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;height:calc(var(--nav-h) + env(safe-area-inset-bottom));
