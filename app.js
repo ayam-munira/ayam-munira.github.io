@@ -323,7 +323,7 @@
     $$(".view").forEach((s) => (s.hidden = s.dataset.view !== v));
     $$(".topnav a, .sheet a, .bottomnav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v) || a.removeAttribute("aria-current"));
     $$(".topnav a, .sheet a, .bottomnav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); });
-    const inSheet = ["wird", "prayer", "azkar", "deceased", "quran", "favs", "about"].includes(v);
+    const inSheet = ["feel", "azkar", "deceased", "quran", "favs", "about"].includes(v);
     $("#moreBtn").toggleAttribute("aria-current", inSheet);
     if (inSheet) $("#moreBtn").setAttribute("aria-current", "page");
     if (v === "favs") renderFavs();

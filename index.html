@@ -249,6 +249,7 @@
       <a class="ig" id="igLink" target="_blank" rel="noopener" aria-label="حساب أيام منيرة على انستغرام" title="انستغرام">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
       </a>
+      <button class="btn btn--ghost" id="newsBtn" type="button">✨ وش الجديد؟</button>
       <button class="btn btn--ghost" id="installBtn" type="button" hidden>ثبّت الموقع على جوالك</button>
     </article>
   </section>
@@ -265,17 +266,17 @@
 <!-- القائمة السفلية للجوال -->
 <nav class="bottomnav" aria-label="القائمة السفلية">
   <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></a>
-  <a href="#feel" data-nav="feel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>شعورك</span></a>
   <a href="#duas" data-nav="duas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>الأدعية</span></a>
   <a href="#tasbeeh" data-nav="tasbeeh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="4.5" r="1.6"/></svg><span>المسبحة</span></a>
+  <a href="#wird" data-nav="wird"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c-2-4-6-5-9-3 3 0 6 1 9 3Zm0 0c2-4 6-5 9-3-3 0-6 1-9 3Zm0 0c-1-4-4-7-7-7 2 2 5 4 7 7Zm0 0c1-4 4-7 7-7-2 2-5 4-7 7Z"/></svg><span>وِردي</span></a>
+  <a href="#prayer" data-nav="prayer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4V2M9 21v-4a3 3 0 0 1 6 0v4"/></svg><span>المواقيت</span></a>
   <button type="button" id="moreBtn" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>المزيد</span></button>
 </nav>
 
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="المزيد" hidden>
   <div class="sheet-handle" aria-hidden="true"></div>
-  <a href="#wird">🌴 وِردي — نخلة منيرة</a>
-  <a href="#prayer">🕌 مواقيت الصلاة والقبلة</a>
+  <a href="#feel">كيف تحس الحين؟</a>
   <a href="#azkar">الأذكار</a>
   <a href="#deceased">أدعية للمتوفى</a>
   <a href="#quran">أدعية من القرآن</a>
@@ -294,14 +295,16 @@
   <button class="btn btn--ghost" id="installLater" type="button">لاحقًا</button>
 </div>
 
-<!-- تم التحديث -->
+<!-- وش الجديد (شرائح) -->
 <div class="modal-back" id="updBack" hidden></div>
-<div class="modal" id="updModal" role="dialog" aria-modal="true" aria-labelledby="updTitle" hidden>
-  <p class="modal-emoji" aria-hidden="true">✨</p>
-  <h2 id="updTitle">تم تحديث التطبيق</h2>
-  <p class="view-sub" id="updVer"></p>
-  <ul class="steps steps--plain" id="updList"></ul>
-  <button class="btn" id="updOk" type="button">يا هلا 🤍</button>
+<div class="modal tour" id="updModal" role="dialog" aria-modal="true" aria-labelledby="updTitle" hidden>
+  <p class="eyebrow tour-head" id="updTitle"></p>
+  <div class="tour-viewport"><div class="tour-track" id="tourTrack"></div></div>
+  <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+  <div class="tour-nav">
+    <button class="btn btn--ghost" id="tourSkip" type="button">تخطّي</button>
+    <button class="btn" id="tourNext" type="button">التالي</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

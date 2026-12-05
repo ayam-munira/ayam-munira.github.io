@@ -306,3 +306,20 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 32px;outline:none}
 .drop{position:absolute;top:30%;left:50%;translate:-50% 0;font-weight:600;color:var(--leaf);pointer-events:none;animation:drop 1.8s ease-out forwards}
 .wird-mini .drop{left:auto;right:auto;inset-inline-start:30px;font-size:.8rem}
 @keyframes drop{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+
+/* شرائح وش الجديد */
+.tour{overflow:hidden;padding:20px 0 18px}
+.tour-viewport{overflow:clip;width:100%}
+.tour-head{text-align:center;padding:0 20px}
+.tour-track{display:flex;transition:transform .35s ease}
+.tour-slide{flex:0 0 100%;padding:6px 26px 0;text-align:center}
+.tour-icon{width:96px;height:96px;margin:6px auto 12px;border-radius:30px;display:grid;place-items:center;font-size:3rem;background:var(--pink-soft)}
+.tour-slide h2{margin:0 0 6px}
+.tour-slide p{margin:0;color:var(--ink-soft);line-height:1.9;min-height:5.7em}
+.tour-go{display:inline-block;margin-top:8px;color:var(--accent);font-weight:500;text-decoration:none}
+.tour-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
+.tour-dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:.25s}
+.tour-dots i.on{width:22px;background:var(--accent)}
+.tour-nav{display:flex;gap:10px;padding:0 20px}
+.tour-nav .btn{flex:1;width:auto}
+.bottomnav a span,.bottomnav button span{font-size:.66rem;white-space:nowrap}

@@ -7,14 +7,15 @@
   const { store, toast, sourced, ar, $, $$ } = window.AM;
 
   /* ---------- رقم النسخة وما الجديد ----------
-     عند أي تحديث: غيّر VERSION واكتب الجديد في CHANGES، وغيّر رقم CACHE في sw.js */
-  const VERSION = "1.2";
-  const CHANGES = [
-    "📿 ١٥ دعاء جديد صحيح من السنة في صفحة الأدعية",
-    "🌴 نخلة منيرة: وردك اليومي يسقيها، وتكبر شوي مع كل ورد",
-    "🕌 مواقيت الصلاة واتجاه القبلة",
-    "🔔 تذكير بأذكار الصباح والمساء، وبالدعاء لها يوم الجمعة",
-    "📸 صور المشاركة صارت بمقاس ستوري الانستقرام",
+     عند أي تحديث: غيّر VERSION واكتب الميزات الجديدة في SLIDES، وغيّر رقم CACHE في sw.js */
+  const VERSION = "1.3";
+  // كل شريحة: رسم، عنوان، شرح، ووين يوديه زر «جرّبها»
+  const SLIDES = [
+    { icon: "🌴", title: "نخلة منيرة", text: "وردك اليومي يسقي نخلتها: أذكار الصباح والمساء، تسبيح ١٠٠، والدعاء لها يُحسب دبل. وتكبر شوي مع كل ورد لين تثمر.", go: "#wird" },
+    { icon: "🕌", title: "مواقيت الصلاة والقبلة", text: "مواقيت حسب تقويم أم القرى لمدينتك، وعدّاد للصلاة القادمة، وبوصلة تدلك على القبلة.", go: "#prayer" },
+    { icon: "📿", title: "أدعية جديدة من السنة", text: "١٥ دعاء صحيح من جوامع الأدعية النبوية، تلقاها في صفحة الأدعية تحت تصنيف «من السنة».", go: "#duas" },
+    { icon: "🔔", title: "تذكير لطيف", text: "يذكّرك بأذكار الصباح والمساء إذا ما قرأتها، ويوم الجمعة يذكّرك تدعي لها في ساعة الاستجابة.", go: "#azkar" },
+    { icon: "📸", title: "صور بمقاس الستوري", text: "زر «مشاركة» تحت أي دعاء يسوي لك صورة جاهزة لستوري الانستقرام والسناب.", go: "#duas" },
   ];
 
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -42,10 +43,35 @@
   /* ================= تم التحديث ================= */
   const lastVer = store.get("ver", null);
   store.set("ver", VERSION);
-  const showUpdate = lastVer && lastVer !== VERSION;
-  $("#updVer").textContent = "النسخة " + ar(VERSION.split(".")[0]) + "٫" + ar(VERSION.split(".")[1]) + " — وش الجديد:";
-  $("#updList").replaceChildren(...CHANGES.map((c) => Object.assign(document.createElement("li"), { textContent: c })));
-  $("#updOk").onclick = $("#updBack").onclick = () => closeModal("upd");
+  // الزائر القديم: عنده نسخة محفوظة، أو عنده بيانات من قبل (النسخة الأولى ما كانت تحفظ رقم)
+  const oldUser = lastVer ? lastVer !== VERSION : ["favs", "tasbeeh", "theme", "fs", "wird"].some((k) => store.get(k, null) != null) || Object.keys(localStorage).some((k) => k.startsWith("am:az-"));
+  const newUser = !lastVer && !oldUser;
+  const showTour = oldUser || newUser;
+  let slide = 0, tourMode = "new", afterTour = null;
+  function paintTour() {
+    $("#updTitle").textContent = tourMode === "update" ? "✨ تم تحديث التطبيق — وش الجديد" : "أهلًا في أيام منيرة 🤍";
+    $("#tourTrack").style.transform = `translateX(${slide * 100}%)`;
+    $$("#tourDots i").forEach((d, i) => d.classList.toggle("on", i === slide));
+    $("#tourNext").textContent = slide === SLIDES.length - 1 ? "يلا نبدأ 🤍" : "التالي";
+    $("#tourSkip").hidden = slide === SLIDES.length - 1;
+  }
+  $("#tourTrack").innerHTML = SLIDES.map((s, i) => `<div class="tour-slide">
+      <div class="tour-icon">${s.icon}</div><h2>${s.title}</h2><p>${s.text}</p>
+      <a class="tour-go" href="${s.go}" data-go>جرّبها ←</a></div>`).join("");
+  $("#tourDots").innerHTML = SLIDES.map(() => "<i></i>").join("");
+  function openTour(mode) { tourMode = mode; slide = 0; paintTour(); openModal("upd"); }
+  const endTour = () => { closeModal("upd"); const f = afterTour; afterTour = null; f?.(); };
+  $("#tourNext").onclick = () => { if (slide < SLIDES.length - 1) { slide++; paintTour(); } else endTour(); };
+  $("#tourSkip").onclick = $("#updBack").onclick = endTour;
+  $("#tourTrack").addEventListener("click", (e) => { if (e.target.closest("[data-go]")) endTour(); });
+  let sx = null;
+  $("#tourTrack").addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  $("#tourTrack").addEventListener("touchend", (e) => {
+    if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) < 40) return;
+    slide = Math.max(0, Math.min(SLIDES.length - 1, slide + (dx > 0 ? 1 : -1))); paintTour();
+  });
+  $("#newsBtn").onclick = () => openTour("update");
 
   // لو نزلت نسخة جديدة والتطبيق مفتوح
   if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
@@ -94,8 +120,9 @@
 
   // ترتيب الظهور بعد شاشة البداية: التحديث أولًا، ثم شرح التثبيت لأول زيارة
   splashDone.then(() => {
-    if (showUpdate) openModal("upd");
-    else if (!standalone && !store.get("installSeen", false)) setTimeout(showInstall, 700);
+    const install = () => { if (!standalone && !store.get("installSeen", false)) setTimeout(showInstall, 500); };
+    if (showTour) { afterTour = install; openTour(oldUser ? "update" : "new"); }
+    else install();
   });
 
   /* ================= نخلة الورد اليومي ================= */
