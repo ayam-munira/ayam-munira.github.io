@@ -20,8 +20,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{var t=JSON.parse(localStorage.getItem("am:theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-palm"></div>
+  <p class="splash-name">أيـــام مُنيـرة</p>
+</div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="topbar">
@@ -37,6 +42,8 @@
     <a href="#quran">من القرآن</a>
     <a href="#azkar">الأذكار</a>
     <a href="#tasbeeh">المسبحة</a>
+    <a href="#wird">وِردي</a>
+    <a href="#prayer">الصلاة والقبلة</a>
     <a href="#favs">المفضلة</a>
     <a href="#about">عن أيام منيرة</a>
   </nav>
@@ -51,6 +58,7 @@
 </header>
 
 <div id="banner" class="banner" hidden></div>
+<a id="reminder" class="banner banner--remind" hidden></a>
 
 <main id="main" tabindex="-1">
 
@@ -61,7 +69,10 @@
       <h1 class="hero-title">أيـــام مُنيـرة</h1>
       <p class="hero-sub">هنا يُنشر كل ما هو جميل، بنية أن يبقى الأثر والأجر.<br>لا تنسونها من دعواتكم 🤍</p>
       <p class="hijri" id="hijri"></p>
+      <button class="install-chip" id="installChip" type="button" hidden>📲 ثبّت التطبيق على جوالك</button>
     </div>
+
+    <a href="#prayer" class="prayer-strip" id="prayerStrip" hidden></a>
 
     <article class="card card--feature" aria-labelledby="todayLabel">
       <p class="eyebrow" id="todayLabel">دعاء اليوم</p>
@@ -75,6 +86,15 @@
       <a href="#tasbeeh" class="tile"><span class="tile-title">المسبحة</span><span class="tile-sub">سبّح وكن من الذاكرين</span></a>
       <a href="#azkar" class="tile"><span class="tile-title">الأذكار</span><span class="tile-sub">الصباح والمساء وبعد الصلاة</span></a>
     </div>
+
+    <a href="#wird" class="wird-mini" id="wirdMini" aria-label="نخلة منيرة — وردك اليومي">
+      <div class="wird-mini-palm" id="wirdMiniPalm"></div>
+      <div class="wird-mini-body">
+        <span class="tile-title">نخلة منيرة 🌴</span>
+        <span class="tile-sub" id="wirdMiniSub"></span>
+        <div class="bar"><i id="wirdMiniBar"></i></div>
+      </div>
+    </a>
 
     <article class="card" id="randomCard" hidden aria-live="polite">
       <p class="eyebrow">دعاء لك</p>
@@ -154,6 +174,61 @@
     <button class="btn btn--ghost" id="resetCount" type="button">تصفير العداد</button>
   </section>
 
+  <!-- الورد اليومي -->
+  <section id="v-wird" class="view" data-view="wird" hidden>
+    <h2 class="view-title">وِردي — نخلة منيرة</h2>
+    <p class="view-sub">كل ورد تسويه يسقي النخلة، وتكبر معك يومًا بعد يوم 🤍</p>
+    <div class="grove card">
+      <div class="grove-palm" id="grovePalm"></div>
+      <p class="grove-stage" id="groveStage"></p>
+      <p class="grove-msg" id="groveMsg"></p>
+      <div class="bar bar--big"><i id="groveBar"></i></div>
+      <p class="grove-next" id="groveNext"></p>
+      <div class="stats">
+        <span>🔥 أيام متتالية: <b id="streak">٠</b></span>
+        <span>💧 مجموع السقيا: <b id="points">٠</b></span>
+      </div>
+    </div>
+    <h3 class="sub-title">ورد اليوم <span class="today-score" id="todayScore"></span></h3>
+    <div class="tasks" id="tasks"></div>
+    <article class="card card--munira" id="muniraCard">
+      <p class="eyebrow">دعاء لمنيرة · سقياه دبل 💧💧</p>
+      <p class="dua-text" id="muniraText"></p>
+      <p class="source" id="muniraSource"></p>
+      <button class="btn" id="muniraBtn" type="button">دعيت لها 🤍</button>
+    </article>
+    <div class="week" id="week" aria-label="آخر سبعة أيام"></div>
+  </section>
+
+  <!-- الصلاة والقبلة -->
+  <section id="v-prayer" class="view" data-view="prayer" hidden>
+    <h2 class="view-title">مواقيت الصلاة والقبلة</h2>
+    <p class="view-sub" id="placeLabel">حسب تقويم أم القرى</p>
+    <div class="place-row">
+      <button class="btn btn--ghost" id="locBtn" type="button">📍 استخدم موقعي</button>
+      <label for="citySel" class="sr-only">المدينة</label>
+      <select id="citySel" class="select select--sm"></select>
+    </div>
+    <article class="card next-prayer">
+      <p class="eyebrow">الصلاة القادمة</p>
+      <p class="np-name" id="npName">—</p>
+      <p class="np-left" id="npLeft"></p>
+    </article>
+    <div class="ptimes" id="ptimes"></div>
+    <h3 class="sub-title">اتجاه القبلة</h3>
+    <article class="card qibla">
+      <div class="compass" id="compass">
+        <div class="compass-dial" id="dial">
+          <span class="cn">ش</span><span class="ce">ق</span><span class="cs">ج</span><span class="cw">غ</span>
+          <div class="qibla-needle" id="needle"><span>🕋</span></div>
+        </div>
+      </div>
+      <p class="qibla-deg" id="qiblaDeg"></p>
+      <button class="btn btn--ghost" id="compassBtn" type="button">شغّل البوصلة</button>
+      <p class="view-sub qibla-hint">امسك الجوال مسطّح، وابعده عن المعادن، ولفّ لين الكعبة تصير فوق.</p>
+    </article>
+  </section>
+
   <!-- المفضلة -->
   <section id="v-favs" class="view" data-view="favs" hidden>
     <h2 class="view-title">المفضلة</h2>
@@ -199,11 +274,34 @@
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="المزيد" hidden>
   <div class="sheet-handle" aria-hidden="true"></div>
+  <a href="#wird">🌴 وِردي — نخلة منيرة</a>
+  <a href="#prayer">🕌 مواقيت الصلاة والقبلة</a>
   <a href="#azkar">الأذكار</a>
   <a href="#deceased">أدعية للمتوفى</a>
   <a href="#quran">أدعية من القرآن</a>
   <a href="#favs">المفضلة</a>
   <a href="#about">عن أيام منيرة</a>
+</div>
+
+<!-- شرح التثبيت -->
+<div class="modal-back" id="installBack" hidden></div>
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <svg class="palm modal-palm" aria-hidden="true"><use href="#palm"/></svg>
+  <h2 id="installTitle">خلّ «أيام منيرة» على جوالك</h2>
+  <p class="view-sub">يصير مثل التطبيق، يفتح بضغطة ويشتغل بدون نت.</p>
+  <ol class="steps" id="installSteps"></ol>
+  <button class="btn" id="installGo" type="button" hidden>ثبّت الحين</button>
+  <button class="btn btn--ghost" id="installLater" type="button">لاحقًا</button>
+</div>
+
+<!-- تم التحديث -->
+<div class="modal-back" id="updBack" hidden></div>
+<div class="modal" id="updModal" role="dialog" aria-modal="true" aria-labelledby="updTitle" hidden>
+  <p class="modal-emoji" aria-hidden="true">✨</p>
+  <h2 id="updTitle">تم تحديث التطبيق</h2>
+  <p class="view-sub" id="updVer"></p>
+  <ul class="steps steps--plain" id="updList"></ul>
+  <button class="btn" id="updOk" type="button">يا هلا 🤍</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -239,5 +337,6 @@
 
 <script src="duas.js"></script>
 <script src="app.js"></script>
+<script src="extra.js"></script>
 </body>
 </html>

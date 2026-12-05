@@ -56,7 +56,7 @@
   else if (hMonth === 12 && hDay <= 9) { season = "hajj"; msg = hDay === 9 ? "يوم عرفة — خير الدعاء دعاء يوم عرفة، فأكثروا منه" : "أقبلت الأيام الأحب إلى الله — أكثروا فيها من التكبير والدعاء"; }
   else if (hMonth === 12 && hDay <= 13) { season = "eid"; msg = "عيدكم مبارك، وتقبّل الله منا ومنكم"; }
   if (season) root.dataset.season = season;
-  if (!msg && now.getDay() === 5) msg = "جمعتكم نور 🤍 — أكثروا من الصلاة على النبي ﷺ، ولا تنسوا قراءة سورة الكهف وساعة الاستجابة";
+  if (!msg && now.getDay() === 5) msg = "جمعتكم نور 🤍 — في ساعة الاستجابة لا تنسون منيرة من دعائكم، وأكثروا من الصلاة على النبي ﷺ وقراءة سورة الكهف";
   if (msg) { banner.textContent = msg; banner.hidden = false; }
 
   /* ---------- المفضلة ---------- */
@@ -128,24 +128,25 @@
   async function shareImage(d) {
     toast("نجهّز الصورة…");
     try { await document.fonts.ready; } catch {}
-    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
     const ctx = c.getContext("2d");
     const pink = all.indexOf(d) % 2 === 0;
     ctx.fillStyle = pink ? "#E4C1C3" : "#FFFDE0"; ctx.fillRect(0, 0, W, H);
     ctx.direction = "rtl"; ctx.textAlign = "right";
     ctx.fillStyle = pink ? "#FFF8E6" : "#B98587"; ctx.font = '500 48px Alexandria, sans-serif';
-    ctx.fillText("أيـــام مُنيـرة", W - 110, 170);
+    ctx.textAlign = "center"; ctx.fillText("أيـــام مُنيـرة", W / 2, 330);
     let size = d.text.length > 220 ? 40 : d.text.length > 120 ? 48 : 60;
     ctx.font = `500 ${size}px Alexandria, sans-serif`;
     let lines = wrapLines(ctx, d.text, W - 240);
-    while (lines.length * size * 1.75 > 800 && size > 28) { size -= 4; ctx.font = `500 ${size}px Alexandria, sans-serif`; lines = wrapLines(ctx, d.text, W - 240); }
+    while (lines.length * size * 1.75 > 1000 && size > 28) { size -= 4; ctx.font = `500 ${size}px Alexandria, sans-serif`; lines = wrapLines(ctx, d.text, W - 240); }
     const lh = size * 1.75; let y = H / 2 - (lines.length * lh) / 2 + size;
     ctx.fillStyle = "#6B4226";
-    lines.forEach((l) => { ctx.fillText(l, W - 120, y); y += lh; });
+    lines.forEach((l) => { ctx.fillText(l, W / 2, y); y += lh; });
     ctx.font = '400 30px Alexandria, sans-serif'; ctx.fillStyle = "#7D5E48";
-    ctx.fillText(d.source || d.date || "", W - 120, H - 150);
+    ctx.fillText(d.source || d.date || "", W / 2, H - 470);
+    ctx.font = '400 30px Alexandria, sans-serif'; ctx.fillText("لا تنسونها من دعواتكم 🤍", W / 2, H - 260);
     const p = await palmImage(pink ? "#FFF8E6" : "#B98587");
-    if (p) ctx.drawImage(p, 100, H - 260, 100, 130);
+    if (p) ctx.drawImage(p, W / 2 - 45, 120, 90, 117);
     const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     const file = new File([blob], "ayam-munira.png", { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -201,7 +202,9 @@
   $("#feelNext").onclick = () => { feelIdx++; showFeel(); };
 
   /* ---------- قائمة الأدعية ---------- */
-  const tags = ["الكل", ...new Set(account.flatMap((d) => d.tags || []))];
+  const sunnah = sourced.filter((d) => d.group === "سنة").map((d) => ({ ...d, tags: ["من السنة"] }));
+  const duaPool = [...account, ...sunnah];
+  const tags = ["الكل", ...new Set(duaPool.flatMap((d) => d.tags || []))];
   let tag = "الكل";
   const chips = $("#chips");
   tags.forEach((t) => {
@@ -213,7 +216,7 @@
   const norm = (s) => s.replace(/[ً-ْٰـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
   function renderDuas() {
     const q = norm($("#q").value.trim());
-    const list = account.filter((d) => (tag === "الكل" || (d.tags || []).includes(tag)) && (!q || norm(d.text).includes(q)));
+    const list = duaPool.filter((d) => (tag === "الكل" || (d.tags || []).includes(tag)) && (!q || norm(d.text).includes(q)));
     const box = $("#duaList"); box.replaceChildren(...list.map((d) => card(d)));
     $("#duaEmpty").hidden = list.length > 0;
   }
@@ -320,7 +323,7 @@
     $$(".view").forEach((s) => (s.hidden = s.dataset.view !== v));
     $$(".topnav a, .sheet a, .bottomnav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v) || a.removeAttribute("aria-current"));
     $$(".topnav a, .sheet a, .bottomnav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); });
-    const inSheet = ["azkar", "deceased", "quran", "favs", "about"].includes(v);
+    const inSheet = ["wird", "prayer", "azkar", "deceased", "quran", "favs", "about"].includes(v);
     $("#moreBtn").toggleAttribute("aria-current", inSheet);
     if (inSheet) $("#moreBtn").setAttribute("aria-current", "page");
     if (v === "favs") renderFavs();
@@ -329,6 +332,9 @@
   }
   addEventListener("hashchange", route);
   route();
+
+  window.AM = { store, toast, shareImage, sourced, ar, $, $$ };
+  dispatchEvent(new Event("am:ready"));
 
   /* ---------- العمل بدون إنترنت ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
