@@ -323,3 +323,14 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 32px;outline:none}
 .tour-nav{display:flex;gap:10px;padding:0 20px}
 .tour-nav .btn{flex:1;width:auto}
 .bottomnav a span,.bottomnav button span{font-size:.66rem;white-space:nowrap}
+
+/* اختيار شكل المشاركة */
+.share-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+.share-opt{display:grid;justify-items:center;align-content:end;gap:4px;padding:16px 8px 12px;border-radius:18px;border:1px solid var(--line);background:var(--pink-soft);cursor:pointer;min-height:170px;transition:transform .15s}
+.share-opt:active{transform:scale(.97)}
+.share-opt b{font-weight:500;font-size:1.05rem}
+.share-opt small{color:var(--ink-soft);font-size:.8rem}
+.frame{display:block;border:2.5px solid var(--accent);border-radius:8px;background:var(--surface);margin-bottom:6px}
+.frame--story{width:54px;height:96px}
+.frame--post{width:72px;height:90px}
+

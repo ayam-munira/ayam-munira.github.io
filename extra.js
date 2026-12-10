@@ -378,7 +378,7 @@
   }
   function leftText(t) {
     const mins = Math.max(0, Math.round((t - new Date()) / 60e3)), h = Math.floor(mins / 60), m = mins % 60;
-    return "بعد " + (h ? (h === 1 ? "" : ar(h) + " ") + "ساعة" + (m ? " و" : "") : "") + (m || !h ? ar(m) + " دقيقة" : "");
+    return "بعد " + (h ? (h === 1 ? "ساعة" : h === 2 ? "ساعتين" : ar(h) + " ساعات") + (m ? " و" : "") : "") + (m || !h ? ar(m) + " دقيقة" : "");
   }
   function renderPrayer() {
     $("#placeLabel").textContent = `${place.name} · حسب تقويم أم القرى`;

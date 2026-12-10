@@ -82,7 +82,7 @@
     wrap.addEventListener("click", (e) => {
       const b = e.target.closest("[data-a]"); if (!b) return;
       if (b.dataset.a === "copy") copy(d);
-      if (b.dataset.a === "share") shareImage(d);
+      if (b.dataset.a === "share") askShare(d);
       if (b.dataset.a === "fav") toggleFav(d, b);
     });
     return wrap;
@@ -125,37 +125,92 @@
     for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; }
     if (line) lines.push(line); return lines;
   }
-  async function shareImage(d) {
-    toast("نجهّز الصورة…");
+  // نخلة الشعار الأصلية بلون معيّن
+  const logoSrc = new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "logo-palm.png"; });
+  async function tintedLogo(color) {
+    const img = await logoSrc; if (!img) return null;
+    const t = document.createElement("canvas"); t.width = img.width; t.height = img.height;
+    const x = t.getContext("2d"); x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, t.width, t.height);
+    return t;
+  }
+  // أول جملة (لين أول فاصلة أو نقاط) تنكتب بني عريض، والباقي وردي
+  function splitText(t) {
+    const m = t.match(/^(.+?(?:،|\.\.\.|…|:|\.))\s*(.+)$/s);
+    return m && m[1].length < t.length * 0.8 ? [m[1], m[2]] : [t, ""];
+  }
+
+  // fmt: "story" (1080×1920) أو "post" (1080×1350)
+  async function renderImage(d, fmt) {
     try { await document.fonts.ready; } catch {}
-    const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const W = 1080, H = fmt === "story" ? 1920 : 1350;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
     const ctx = c.getContext("2d");
-    const pink = all.indexOf(d) % 2 === 0;
-    ctx.fillStyle = pink ? "#E4C1C3" : "#FFFDE0"; ctx.fillRect(0, 0, W, H);
-    ctx.direction = "rtl"; ctx.textAlign = "right";
-    ctx.fillStyle = pink ? "#FFF8E6" : "#B98587"; ctx.font = '500 48px Alexandria, sans-serif';
-    ctx.textAlign = "center"; ctx.fillText("أيـــام مُنيـرة", W / 2, 330);
-    let size = d.text.length > 220 ? 40 : d.text.length > 120 ? 48 : 60;
-    ctx.font = `500 ${size}px Alexandria, sans-serif`;
-    let lines = wrapLines(ctx, d.text, W - 240);
-    while (lines.length * size * 1.75 > 1000 && size > 28) { size -= 4; ctx.font = `500 ${size}px Alexandria, sans-serif`; lines = wrapLines(ctx, d.text, W - 240); }
-    const lh = size * 1.75; let y = H / 2 - (lines.length * lh) / 2 + size;
-    ctx.fillStyle = "#6B4226";
-    lines.forEach((l) => { ctx.fillText(l, W / 2, y); y += lh; });
-    ctx.font = '400 30px Alexandria, sans-serif'; ctx.fillStyle = "#7D5E48";
-    ctx.fillText(d.source || d.date || "", W / 2, H - 470);
-    ctx.font = '400 30px Alexandria, sans-serif'; ctx.fillText("لا تنسونها من دعواتكم 🤍", W / 2, H - 260);
-    const p = await palmImage(pink ? "#FFF8E6" : "#B98587");
-    if (p) ctx.drawImage(p, W / 2 - 45, 120, 90, 117);
-    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
-    const file = new File([blob], "ayam-munira.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "أيام منيرة" }); return; } catch (e) { if (e.name === "AbortError") return; }
+    const pink = all.indexOf(d) % 2 === 1;
+    const C = pink
+      ? { bg: "#E4C1C3", brand: "#FFF8E6", main: "#6B4226", rest: "#8A5E50", src: "#7D5E48" }
+      : { bg: "#FFFDE0", brand: "#C9979A", main: "#8A5A3B", rest: "#C9979A", src: "#9A7A66" };
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    const R = W - 100, maxW = W - 200;
+    const top = fmt === "story" ? 290 : 170, bottom = fmt === "story" ? H - 280 : H - 110;
+
+    // الاسم فوق يمين
+    ctx.fillStyle = C.brand; ctx.font = '500 46px Alexandria, sans-serif';
+    ctx.fillText("أيـــام مُنيـرة", R, top);
+
+    // النص يمين، في النص عموديًا
+    const [p1, p2] = splitText(d.text);
+    let s1 = 64, s2 = 48, l1, l2;
+    const layout = () => {
+      ctx.font = `600 ${s1}px Alexandria, sans-serif`; l1 = wrapLines(ctx, p1, maxW);
+      ctx.font = `500 ${s2}px Alexandria, sans-serif`; l2 = p2 ? wrapLines(ctx, p2, maxW) : [];
+      return l1.length * s1 * 1.6 + l2.length * s2 * 1.75 + (l2.length ? 10 : 0);
+    };
+    const room = (bottom - top) - (fmt === "story" ? 520 : 380);
+    while (layout() > room && s1 > 34) { s1 -= 4; s2 = Math.max(30, Math.round(s1 * 0.75)); }
+    let y = (top + bottom) / 2 - layout() / 2 + s1;
+    ctx.fillStyle = C.main; ctx.font = `600 ${s1}px Alexandria, sans-serif`;
+    l1.forEach((l) => { ctx.fillText(l, R, y); y += s1 * 1.6; });
+    if (l2.length) {
+      y += 10 - s1 * 1.6 + s2 * 1.75;
+      ctx.fillStyle = C.rest; ctx.font = `500 ${s2}px Alexandria, sans-serif`;
+      l2.forEach((l) => { ctx.fillText(l, R, y); y += s2 * 1.75; });
+      y -= s2 * 1.75;
+    } else y -= s1 * 1.6;
+    if (d.source) {
+      ctx.fillStyle = C.src; ctx.font = '400 28px Alexandria, sans-serif';
+      ctx.fillText(d.source.split(" — ")[0], R, y + 95);
     }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ayam-munira.png"; a.click();
+
+    // النخلة تحت يسار
+    const logo = await tintedLogo(C.brand);
+    if (logo) { const lw = 96, lh = lw * logo.height / logo.width; ctx.drawImage(logo, 100, bottom - lh, lw, lh); }
+    return c;
+  }
+
+  async function shareImage(d, fmt) {
+    toast("نجهّز الصورة…");
+    const c = await renderImage(d, fmt);
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    const name = `ayam-munira-${fmt}.png`;
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast("انحفظت الصورة");
   }
+
+  // نافذة الاختيار: ستوري أو بوست
+  let pending = null;
+  const chooser = () => $("#shareModal");
+  function askShare(d) { pending = d; chooser().hidden = $("#shareBack").hidden = false; }
+  function closeShare() { chooser().hidden = $("#shareBack").hidden = true; }
+  $("#shareBack").onclick = $("#shareCancel").onclick = closeShare;
+  $$("#shareModal [data-fmt]").forEach((b) => b.onclick = () => { closeShare(); if (pending) shareImage(pending, b.dataset.fmt); });
+
 
   /* ---------- الرئيسية ---------- */
   const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
@@ -333,7 +388,7 @@
   addEventListener("hashchange", route);
   route();
 
-  window.AM = { store, toast, shareImage, sourced, ar, $, $$ };
+  window.AM = { store, toast, shareImage, renderImage, sourced, ar, $, $$ };
   dispatchEvent(new Event("am:ready"));
 
   /* ---------- العمل بدون إنترنت ---------- */

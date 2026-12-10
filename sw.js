@@ -1,5 +1,5 @@
 // يخلي الموقع يشتغل بدون إنترنت. غيّر رقم النسخة بعد أي تعديل عشان يتحدّث عند الزوار.
-const CACHE = "ayam-munira-v7";
+const CACHE = "ayam-munira-v11";
 const FILES = ["./", "index.html", "styles.css", "app.js", "extra.js", "duas.js", "icon.svg", "apple-touch-icon.png", "manifest.webmanifest", "logo-palm.png"];
 
 self.addEventListener("install", (e) => {
