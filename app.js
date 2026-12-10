@@ -153,7 +153,7 @@
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
     const R = W - 100, maxW = W - 200;
-    const top = fmt === "story" ? 290 : 170, bottom = fmt === "story" ? H - 280 : H - 200;
+    const top = fmt === "story" ? 290 : 240, bottom = fmt === "story" ? H - 280 : H - 240;
 
     // الاسم فوق يمين
     ctx.fillStyle = C.brand; ctx.font = '500 46px Alexandria, sans-serif';
